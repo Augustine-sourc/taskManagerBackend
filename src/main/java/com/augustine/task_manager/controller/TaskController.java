@@ -2,6 +2,8 @@ package com.augustine.task_manager.controller;
 
 import com.augustine.task_manager.dtos.CreateTaskRequest;
 import com.augustine.task_manager.dtos.TaskResponse;
+import com.augustine.task_manager.dtos.UpdateTaskCompletionRequest;
+import com.augustine.task_manager.dtos.UpdateTaskRequest;
 import com.augustine.task_manager.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -33,5 +35,21 @@ public class TaskController {
     @GetMapping("/{id}")
     public ResponseEntity<TaskResponse> getTaskById(@PathVariable Integer id){
         return ResponseEntity.ok(taskService.getTaskById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<TaskResponse> updateTask(@PathVariable Integer id,@Valid @RequestBody UpdateTaskRequest request){
+        return ResponseEntity.ok(taskService.updateTask(id, request));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<TaskResponse> markAsCompleted(@PathVariable Integer id, @RequestBody UpdateTaskCompletionRequest request){
+        return ResponseEntity.ok(taskService.markAsCompleted(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTask(@PathVariable Integer id){
+        taskService.deleteTask(id);
+        return ResponseEntity.noContent().build();
     }
 }
